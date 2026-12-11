@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>statcrew -- BB31 game XML reconstructor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>statcrew</h1>
+  <p class="subtitle">
+    Reconstructs per-game <code>bbgame</code>-style XML from StatCrew "BB31"-era
+    season files (<code>.BGM</code>/<code>.PL</code>/<code>.SUB</code>/<code>.SPE</code>/<code>.BRO</code> + <code>TEAM.XML</code>),
+    entirely in your browser. Nothing you select is uploaded anywhere.
+  </p>
+</header>
+
+<main>
+  <section class="panel">
+    <button id="pick-btn">Select season folder&hellip;</button>
+    <input type="file" id="folder-picker" webkitdirectory multiple hidden>
+    <p id="status" class="status">
+      Pick the season folder itself -- the one that directly contains
+      <code>REPORTS\TEAM.XML</code> and the <code>GAME#W.*</code> files (e.g. the
+      folder you'd point the Python CLI at).
+    </p>
+  </section>
+
+  <section id="season-panel" class="panel" hidden>
+    <h2>Season</h2>
+    <p id="season-summary"></p>
+    <div class="actions">
+      <button id="generate-all-btn">Generate all games</button>
+      <button id="download-all-btn" disabled>Download all as .zip</button>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>Game ID</th><th>Date</th><th>Opponent</th><th>Site</th>
+          <th>Score</th><th>Status</th><th></th>
+        </tr>
+      </thead>
+      <tbody id="games-body"></tbody>
+    </table>
+  </section>
+
+  <section id="validate-panel" class="panel" hidden>
+    <h2>Validation against TEAM.XML</h2>
+    <p id="validate-summary"></p>
+    <p id="team-placeholder" class="note"></p>
+    <table>
+      <thead><tr><th>Uni</th><th>Name</th><th>Field</th><th>Mine</th><th>TEAM.XML truth</th></tr></thead>
+      <tbody id="validate-body"></tbody>
+    </table>
+  </section>
+</main>
+
+<div id="viewer" class="viewer" hidden>
+  <div class="viewer-box">
+    <div class="viewer-header">
+      <span id="viewer-title"></span>
+      <button id="viewer-close" class="small">Close</button>
+    </div>
+    <pre id="viewer-pre"></pre>
+  </div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
