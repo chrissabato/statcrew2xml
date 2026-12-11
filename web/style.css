@@ -77,6 +77,10 @@ th { color: var(--muted); font-weight: 600; }
 #validate-summary.error { color: var(--error); }
 #validate-summary:not(.error) { color: var(--ok); }
 
+.viewer[hidden] {
+  display: none;
+}
+
 .viewer {
   position: fixed;
   inset: 0;
